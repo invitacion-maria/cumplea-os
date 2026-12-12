@@ -1,0 +1,1213 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mi primer añito · María Victoria Martienez Juarez</title>
+<meta name="description" content="Estás invitado al primer añito de Maria Victoria. Mira la invitación, la ubicación y confirma tu asistencia.">
+<meta name="theme-color" content="#FFE28A">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="./img/imagen_2026-12-11_220902529-Photoroom.png">
+
+<script>document.documentElement.className="js"</script>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+  <source src="img/cancion.mp3" type="audio/mpeg">
+</audio>
+
+<header class="hero">
+
+  <div class="gotas" aria-hidden="true">
+    <svg viewBox="0 0 1200 130" preserveAspectRatio="xMidYMin slice">
+      <defs>
+        <linearGradient id="miel" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFD76A"/>
+          <stop offset="1" stop-color="#F2A93B"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 0H1200V30L1165,30Q1151,30 1151,44L1151,90A11 11 0 0 1 1129,90L1129,44Q1129,30 1115,30L1065,30Q1051,30 1051,44L1051,70A11 11 0 0 1 1029,70L1029,44Q1029,30 1015,30L955,30Q941,30 941,44L941,114A11 11 0 0 1 919,114L919,44Q919,30 905,30L825,30Q811,30 811,44L811,64A11 11 0 0 1 789,64L789,44Q789,30 775,30L715,30Q701,30 701,44L701,100A11 11 0 0 1 679,100L679,44Q679,30 665,30L585,30Q571,30 571,44L571,76A11 11 0 0 1 549,76L549,44Q549,30 535,30L445,30Q431,30 431,44L431,120A11 11 0 0 1 409,120L409,44Q409,30 395,30L325,30Q311,30 311,44L311,68A11 11 0 0 1 289,68L289,44Q289,30 275,30L215,30Q201,30 201,44L201,94A11 11 0 0 1 179,94L179,44Q179,30 165,30L105,30Q91,30 91,44L91,74A11 11 0 0 1 69,74L69,44Q69,30 55,30L0 30Z" fill="url(#miel)"/>
+    </svg>
+  </div>
+
+  <span class="vuelo v1" aria-hidden="true"><span data-abeja></span></span>
+  <span class="vuelo v2" aria-hidden="true"><span data-abeja></span></span>
+
+  <div class="hero-in">
+    <p class="sobre">Una dulce invitación</p>
+
+    <div class="flor-hero">
+      <span class="flor" data-flor="16" aria-hidden="true"></span>
+      <img class="retrato" src="img/abejita.jpg" alt="Abejita de Madison">
+    </div>
+
+    <h1>Mi primer añito</h1>
+    <p class="nombre">María Victoria</p>
+    <p class="lema">Nuestra abejita cumple su primer añito y queremos celebrarlo contigo.</p>
+
+    <div class="acciones">
+      <a class="btn" href="#video">Ver invitación</a>
+      <a class="btn btn-sec" href="#confirmacion">Confirmar asistencia</a>
+    </div>
+  </div>
+
+  <svg class="ola" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 30Q150 0 300 30T600 30T900 30T1200 30V60H0Z" fill="#FFF9EC"/>
+  </svg>
+
+</header>
+
+<main class="cuerpo">
+
+  <section class="col-video reveal" id="video">
+
+    <p class="sobre">Para ti</p>
+    <h2>Tu invitación</h2>
+
+    <div class="marco-w">
+
+      <span class="flor f1" data-flor="12" aria-hidden="true"></span>
+      <span class="flor f2" data-flor="12" aria-hidden="true"></span>
+
+      <div class="marco">
+
+        <video
+          id="videoInvitacion"
+          autoplay
+          muted
+          playsinline
+          preload="auto"
+          poster="img/portada.jpg"
+        >
+          <source
+            src="https://res.cloudinary.com/uvdi1cbv/video/upload/v1797103399/1212.mp4"
+            type="video/mp4"
+          >
+          Tu navegador no admite videos.
+        </video>
+
+        <img
+          id="portadaFinal"
+          src="img/portada.jpg"
+          alt="Portada de la invitación"
+          hidden
+        >
+
+      </div>
+    </div>
+
+    <div id="videoFinalizado" class="video-finalizado" hidden>
+      <p>💕 ¡Espero que te haya gustado mi invitación! 💕</p>
+      <button type="button" id="repetirVideo">↻ Volver a ver</button>
+    </div>
+
+  </section>
+
+  <div class="col-info">
+
+    <section class="ubicacion tarjeta reveal" id="ubicacion">
+
+      <img src="img/ubi.gif" class="icono-ubicacion" alt="">
+
+      <p class="sobre">¿Dónde será?</p>
+      <h2>Ubicación</h2>
+
+      <p class="txt">🌊 ¡No olvides traer tu traje de baño!</p>
+
+      <p class="txt">Te esperamos con mucho cariño. Toca el botón para ver cómo llegar.</p>
+
+      <a class="btn" href="https://www.google.com/maps/place/Luxury+Eventos/@21.9928878,-99.0005047,18z/data=!4m6!3m5!1s0x85d66d96270dac1b:0xd88c48fb6b143fe3!8m2!3d21.9921846!4d-99.0002775!16s%2Fg%2F11s4wrtfwf?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">
+
+        <img src="img/ubi2.gif" class="icono-boton" alt="">
+        Ver ubicación de la fiesta
+
+      </a>
+
+    </section>
+
+    <section class="confirmacion tarjeta reveal" id="confirmacion" style="--d:.12s">
+
+      <p class="sobre">Tu respuesta</p>
+      <h2>¿Nos acompañas?</h2>
+
+      <button onclick="mostrarFormulario()">Sí asistiré</button>
+      <button class="btn-sec" onclick="noAsiste()">No podré asistir</button>
+
+      <div id="formulario">
+
+        <label for="nombre">Nombre de la familia</label>
+        <input type="text" id="nombre" placeholder="Nombre de la familia" autocomplete="off">
+
+        <label for="personas">Personas que asistirán</label>
+        <input type="number" id="personas" placeholder="¿Cuántos asistirán?" min="1" inputmode="numeric">
+
+        <input type="hidden" id="evento" value="Cumpleaños">
+
+        <label for="mensaje">Mensaje (opcional)</label>
+        <textarea id="mensaje" placeholder="Déjanos un mensaje (opcional)"></textarea>
+
+        <span>🌊 ¡No olvides traer tu traje de baño!</span>
+
+        <button onclick="confirmarAsistencia()">Confirmar asistencia</button>
+
+        <div class="recomendacion"></div>
+
+        <p id="gracias"></p>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+<!-- CONTROL DEL VIDEO Y PORTADA -->
+
+<script>
+(() => {
+
+  const video = document.getElementById("videoInvitacion");
+  const portada = document.getElementById("portadaFinal");
+  const finalizado = document.getElementById("videoFinalizado");
+  const repetir = document.getElementById("repetirVideo");
+
+  if (!video || !portada || !finalizado || !repetir) return;
+
+  // Configuración inicial de la portada
+  portada.style.width = "100%";
+  portada.style.height = "100%";
+  portada.style.objectFit = "cover";
+  portada.style.display = "none";
+
+  // Cuando termina el video, mostrar la portada
+  video.addEventListener("ended", () => {
+
+    video.pause();
+    video.style.display = "none";
+
+    portada.hidden = false;
+    portada.style.display = "block";
+
+    finalizado.hidden = false;
+
+  });
+
+  // Botón para volver a reproducir el video
+  repetir.addEventListener("click", async () => {
+
+    finalizado.hidden = true;
+
+    portada.style.display = "none";
+    portada.hidden = true;
+
+    video.style.display = "block";
+    video.currentTime = 0;
+
+    try {
+
+      await video.play();
+
+    } catch (error) {
+
+      console.error("No se pudo reproducir el video:", error);
+
+      video.style.display = "none";
+
+      portada.hidden = false;
+      portada.style.display = "block";
+
+      finalizado.hidden = false;
+
+    }
+
+  });
+
+})();
+</script>
+
+<!-- FIREBASE Y CONFIRMACIONES -->
+
+<script type="module">
+
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  doc,
+  getDoc,
+  updateDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+
+import {
+  getAuth,
+  signInAnonymously
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
+
+
+/* CONFIGURACIÓN FIREBASE */
+
+const firebaseConfig = {
+
+  apiKey: "AIzaSyCyCDHZU4aybUQ715wR7TUr9EZSGXI7GIU",
+
+  authDomain: "invitacion-8aabc.firebaseapp.com",
+
+  projectId: "invitacion-8aabc",
+
+  storageBucket: "invitacion-8aabc.firebasestorage.app",
+
+  messagingSenderId: "227896735643",
+
+  appId: "1:227896735643:web:42eee6643da0160a1f533e",
+
+  measurementId: "G-L6MNRT6PG8"
+
+};
+
+
+/* INICIALIZAR FIREBASE */
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+
+/* CLAVES LOCALSTORAGE */
+
+const claveConfirmacion = "confirmacion_invitacion_id";
+const claveOwnerUid = "confirmacion_owner_uid";
+
+
+/* VARIABLES */
+
+let usuarioAnonimo = null;
+let musicaPendiente = false;
+
+
+/* ELEMENTOS DEL DOM */
+
+const musica = document.getElementById("musica");
+
+const formulario = document.getElementById("formulario");
+const nombreInput = document.getElementById("nombre");
+const personasInput = document.getElementById("personas");
+const eventoInput = document.getElementById("evento");
+const mensajeInput = document.getElementById("mensaje");
+
+const confirmacion = document.querySelector(".confirmacion");
+
+
+/* PAUSAR Y REANUDAR MÚSICA */
+
+let musicaEstabaTocando = false;
+
+function reanudarMusicaSiCorresponde() {
+
+  if (!musica || !musicaEstabaTocando || document.hidden) {
+    return;
+  }
+
+  musica.play()
+    .then(() => {
+      musicaEstabaTocando = false;
+    })
+    .catch(error => {
+      console.warn("No fue posible reanudar la música:", error);
+    });
+
+}
+
+document.addEventListener("visibilitychange", () => {
+
+  if (!musica) return;
+
+  if (document.hidden) {
+
+    musicaEstabaTocando = !musica.paused;
+    musica.pause();
+
+  } else {
+
+    reanudarMusicaSiCorresponde();
+
+  }
+
+});
+
+window.addEventListener("pagehide", () => {
+
+  if (musica) {
+
+    musicaEstabaTocando = musicaEstabaTocando || !musica.paused;
+    musica.pause();
+
+  }
+
+});
+
+window.addEventListener("pageshow", () => {
+  reanudarMusicaSiCorresponde();
+});
+
+
+/* ESTADO DE CONFIRMACIÓN */
+
+const estadoConfirmacion = document.createElement("div");
+
+estadoConfirmacion.id = "estadoConfirmacion";
+
+confirmacion.appendChild(estadoConfirmacion);
+
+
+/* MÚSICA Y POPUP INICIAL */
+
+window.addEventListener("load", () => {
+
+  setTimeout(() => {
+
+    musicaPendiente = true;
+
+    mostrarPopup(
+      "Una pequeña recomendación",
+      "Esta invitación cuenta con música de fondo que acompañará este momento especial. Te recomendamos ajustar el volumen de tu dispositivo a un nivel cómodo antes de continuar."
+    );
+
+  }, 500);
+
+});
+
+
+/* INICIAR MÚSICA */
+
+async function iniciarMusica() {
+
+  try {
+
+    await musica.play();
+
+    musicaPendiente = false;
+
+    console.log("Música iniciada correctamente.");
+
+  } catch (error) {
+
+    console.error("No fue posible iniciar la música:", error);
+
+  }
+
+}
+
+
+/* AUTENTICACIÓN */
+
+try {
+
+  if (auth.currentUser) {
+
+    usuarioAnonimo = auth.currentUser;
+
+  } else {
+
+    const resultado = await signInAnonymously(auth);
+
+    usuarioAnonimo = resultado.user;
+
+  }
+
+  console.log("Usuario anónimo conectado:", usuarioAnonimo.uid);
+
+  const ownerUidGuardado = localStorage.getItem(claveOwnerUid);
+  const idGuardado = localStorage.getItem(claveConfirmacion);
+
+  if (idGuardado && !ownerUidGuardado) {
+
+    localStorage.removeItem(claveConfirmacion);
+
+  }
+
+  if (ownerUidGuardado && ownerUidGuardado !== usuarioAnonimo.uid) {
+
+    localStorage.removeItem(claveConfirmacion);
+    localStorage.removeItem(claveOwnerUid);
+
+  }
+
+} catch (error) {
+
+  console.error("Error de autenticación:", error);
+
+  mostrarPopup(
+    "Aviso",
+    "No fue posible conectar correctamente con el sistema de confirmaciones. Por favor, intenta nuevamente."
+  );
+
+}
+
+
+/* OCULTAR BOTONES */
+
+function ocultarBotonesIniciales() {
+
+  const botones = confirmacion.querySelectorAll(":scope > button");
+
+  botones.forEach(boton => {
+    boton.style.display = "none";
+  });
+
+}
+
+
+/* MOSTRAR BOTONES */
+
+function mostrarBotonesIniciales() {
+
+  const botones = confirmacion.querySelectorAll(":scope > button");
+
+  if (botones[0]) {
+
+    botones[0].style.display = "inline-block";
+    botones[0].onclick = mostrarFormulario;
+
+  }
+
+  if (botones[1]) {
+
+    botones[1].style.display = "inline-block";
+    botones[1].onclick = noAsiste;
+
+  }
+
+}
+
+
+/* MOSTRAR ESTADO CONFIRMADO */
+
+function mostrarEstadoConfirmado() {
+
+  ocultarBotonesIniciales();
+
+  formulario.style.display = "none";
+
+  estadoConfirmacion.innerHTML = `
+
+    <p class="estado-texto">
+      💛 Ya registraste tu asistencia
+    </p>
+
+    <button onclick="editarConfirmacion()">
+      Editar mi confirmación
+    </button>
+
+    <button class="boton-no-asiste" onclick="noAsiste()">
+      No podré acompañarlos
+    </button>
+
+  `;
+
+}
+
+
+/* EDITAR CONFIRMACIÓN */
+
+window.editarConfirmacion = async function () {
+
+  try {
+
+    const id = localStorage.getItem(claveConfirmacion);
+
+    if (!id) {
+
+      mostrarBotonesIniciales();
+      return;
+
+    }
+
+    if (!usuarioAnonimo) {
+
+      mostrarAdvertencia(
+        "Conexión no disponible",
+        "Espera unos segundos e intenta nuevamente."
+      );
+
+      return;
+
+    }
+
+    const referencia = doc(db, "invitados", id);
+
+    const resultado = await getDoc(referencia);
+
+    if (!resultado.exists()) {
+
+      localStorage.removeItem(claveConfirmacion);
+      localStorage.removeItem(claveOwnerUid);
+
+      mostrarBotonesIniciales();
+      return;
+
+    }
+
+    const datos = resultado.data();
+
+    if (datos.ownerUid !== usuarioAnonimo.uid) {
+
+      localStorage.removeItem(claveConfirmacion);
+      localStorage.removeItem(claveOwnerUid);
+
+      mostrarBotonesIniciales();
+      return;
+
+    }
+
+    nombreInput.value = datos.nombre || "";
+    personasInput.value = datos.personas || "";
+    eventoInput.value = "Cumpleaños";
+    mensajeInput.value = datos.mensaje || "";
+
+    formulario.style.display = "block";
+
+    estadoConfirmacion.innerHTML = "";
+
+    const botones = confirmacion.querySelectorAll(":scope > button");
+
+    botones.forEach(boton => {
+      boton.style.display = "none";
+    });
+
+    const botonFormulario = formulario.querySelector("button");
+
+    if (botonFormulario) {
+      botonFormulario.textContent = "Guardar cambios";
+    }
+
+  } catch (error) {
+
+    console.error("Error al editar:", error);
+
+    mostrarAdvertencia(
+      "No fue posible editar",
+      "Ocurrió un problema al cargar tu confirmación. Intenta nuevamente."
+    );
+
+  }
+
+};
+
+
+/* NO ASISTE */
+
+window.noAsiste = function () {
+
+  mostrarPopup(
+    "Confirmación",
+    "Si seleccionas esta opción, registraremos que no podrás acompañarnos. Puedes cambiar tu respuesta posteriormente."
+  );
+
+  estadoConfirmacion.innerHTML = `
+
+    <button class="boton-no-asiste" onclick="noAsistireDefinitivo()">
+      Confirmar que no asistiré
+    </button>
+
+  `;
+
+};
+
+
+/* CREAR REGISTRO NO ASISTIRÁ */
+
+async function crearNoAsistencia() {
+
+  if (!usuarioAnonimo) {
+    throw new Error("Usuario no autenticado");
+  }
+
+  const nuevoRegistro = await addDoc(
+    collection(db, "invitados"),
+    {
+
+      nombre: "Sin confirmar nombre",
+
+      asistencia: false,
+
+      personas: 0,
+
+      evento: "No podrá asistir",
+
+      mensaje: "",
+
+      ownerUid: usuarioAnonimo.uid,
+
+      fechaRegistro: serverTimestamp(),
+
+      ultimaModificacion: serverTimestamp()
+
+    }
+  );
+
+  localStorage.setItem(claveConfirmacion, nuevoRegistro.id);
+  localStorage.setItem(claveOwnerUid, usuarioAnonimo.uid);
+
+  console.log("No asistencia guardada:", nuevoRegistro.id);
+
+  return nuevoRegistro.id;
+
+}
+
+
+/* NO ASISTIRÉ DEFINITIVO */
+
+window.noAsistireDefinitivo = async function () {
+
+  try {
+
+    if (!usuarioAnonimo) {
+
+      mostrarAdvertencia(
+        "No fue posible continuar",
+        "La conexión todavía no está disponible. Intenta nuevamente."
+      );
+
+      return;
+
+    }
+
+    const id = localStorage.getItem(claveConfirmacion);
+
+    if (id) {
+
+      const referencia = doc(db, "invitados", id);
+
+      const resultado = await getDoc(referencia);
+
+      if (resultado.exists()) {
+
+        const datos = resultado.data();
+
+        if (datos.ownerUid !== usuarioAnonimo.uid) {
+
+          localStorage.removeItem(claveConfirmacion);
+          localStorage.removeItem(claveOwnerUid);
+
+          mostrarBotonesIniciales();
+          return;
+
+        }
+
+        await updateDoc(referencia, {
+
+          asistencia: false,
+
+          evento: "No podrá asistir",
+
+          ultimaModificacion: serverTimestamp()
+
+        });
+
+      } else {
+
+        localStorage.removeItem(claveConfirmacion);
+        localStorage.removeItem(claveOwnerUid);
+
+        await crearNoAsistencia();
+
+      }
+
+    } else {
+
+      await crearNoAsistencia();
+
+    }
+
+    ocultarBotonesIniciales();
+
+    formulario.style.display = "none";
+
+    estadoConfirmacion.innerHTML = `
+
+      <p class="estado-texto">
+        💛 No podrás acompañarnos
+      </p>
+
+      <button class="boton-no-asiste" onclick="cambiarOpinion()">
+        Cambiar de opinión
+      </button>
+
+    `;
+
+    mostrarPopup(
+      "Muchas gracias",
+      "Hemos registrado tu respuesta. Si posteriormente deseas cambiarla, podrás hacerlo desde esta misma invitación."
+    );
+
+  } catch (error) {
+
+    console.error("Error al registrar que no asistirá:", error);
+
+    if (error.code === "permission-denied") {
+
+      mostrarAdvertencia(
+        "Error de permisos",
+        "Firebase rechazó el registro. UID: " +
+        (usuarioAnonimo ? usuarioAnonimo.uid : "sin UID")
+      );
+
+    } else {
+
+      mostrarAdvertencia(
+        "Error",
+        (error.code || "sin código") +
+        " - " +
+        (error.message || "Error desconocido")
+      );
+
+    }
+
+  }
+
+};
+
+
+/* CAMBIAR DE OPINIÓN */
+
+window.cambiarOpinion = function () {
+
+  mostrarBotonesIniciales();
+
+  formulario.style.display = "none";
+
+  estadoConfirmacion.innerHTML = "";
+
+};
+
+
+/* MOSTRAR FORMULARIO */
+
+window.mostrarFormulario = function () {
+
+  formulario.style.display = "block";
+
+  estadoConfirmacion.innerHTML = "";
+
+  ocultarBotonesIniciales();
+
+  const botonFormulario = formulario.querySelector("button");
+
+  if (botonFormulario) {
+    botonFormulario.textContent = "Confirmar asistencia";
+  }
+
+};
+
+
+/* CONFIRMAR ASISTENCIA */
+
+window.confirmarAsistencia = async function () {
+
+  try {
+
+    const nombre = nombreInput.value.trim();
+
+    const personas = Number(personasInput.value);
+
+    const evento = eventoInput.value;
+
+    const mensaje = mensajeInput.value.trim();
+
+
+    /* VALIDACIONES */
+
+    if (!nombre) {
+
+      mostrarAdvertencia(
+        "Falta tu nombre",
+        "Por favor, escribe el nombre de la familia."
+      );
+
+      return;
+
+    }
+
+    if (!personas || personas < 1) {
+
+      mostrarAdvertencia(
+        "Cantidad de personas",
+        "Indica cuántas personas asistirán."
+      );
+
+      return;
+
+    }
+
+    if (!evento) {
+
+      mostrarAdvertencia(
+        "Falta seleccionar",
+        "Indica a qué celebración nos acompañarás."
+      );
+
+      return;
+
+    }
+
+    if (!usuarioAnonimo) {
+
+      mostrarAdvertencia(
+        "Conexión no disponible",
+        "Espera unos segundos e intenta nuevamente."
+      );
+
+      return;
+
+    }
+
+    console.log("UID utilizado:", usuarioAnonimo.uid);
+
+    const idGuardado = localStorage.getItem(claveConfirmacion);
+
+
+    /* SI YA EXISTE REGISTRO */
+
+    if (idGuardado) {
+
+      const referencia = doc(db, "invitados", idGuardado);
+
+      const resultado = await getDoc(referencia);
+
+      if (resultado.exists()) {
+
+        const datos = resultado.data();
+
+        if (datos.ownerUid === usuarioAnonimo.uid) {
+
+          await updateDoc(referencia, {
+
+            nombre,
+
+            personas,
+
+            evento,
+
+            mensaje,
+
+            asistencia: true,
+
+            ultimaModificacion: serverTimestamp()
+
+          });
+
+          formulario.style.display = "none";
+
+          const botonFormulario = formulario.querySelector("button");
+
+          if (botonFormulario) {
+            botonFormulario.textContent = "Confirmar asistencia";
+          }
+
+          mostrarEstadoConfirmado();
+
+          mostrarPopup(
+            "¡Muchas gracias!",
+            "Tu confirmación ha sido actualizada correctamente. Será un gusto contar contigo en este momento tan especial."
+          );
+
+          return;
+
+        } else {
+
+          localStorage.removeItem(claveConfirmacion);
+          localStorage.removeItem(claveOwnerUid);
+
+        }
+
+      } else {
+
+        localStorage.removeItem(claveConfirmacion);
+        localStorage.removeItem(claveOwnerUid);
+
+      }
+
+    }
+
+
+    /* CREAR NUEVO REGISTRO */
+
+    const nuevoRegistro = await addDoc(
+      collection(db, "invitados"),
+      {
+
+        nombre,
+
+        asistencia: true,
+
+        personas,
+
+        evento,
+
+        mensaje,
+
+        ownerUid: usuarioAnonimo.uid,
+
+        fechaRegistro: serverTimestamp(),
+
+        ultimaModificacion: serverTimestamp()
+
+      }
+    );
+
+    localStorage.setItem(claveConfirmacion, nuevoRegistro.id);
+
+    localStorage.setItem(claveOwnerUid, usuarioAnonimo.uid);
+
+    console.log("Confirmación guardada:", nuevoRegistro.id);
+
+
+    /* LIMPIAR FORMULARIO */
+
+    nombreInput.value = "";
+
+    personasInput.value = "";
+
+    eventoInput.value = "Cumpleaños";
+
+    mensajeInput.value = "";
+
+    formulario.style.display = "none";
+
+    const botonFormulario = formulario.querySelector("button");
+
+    if (botonFormulario) {
+      botonFormulario.textContent = "Confirmar asistencia";
+    }
+
+    mostrarEstadoConfirmado();
+
+    mostrarPopup(
+      "💛 ¡Muchas gracias!",
+      "Tu asistencia ha sido confirmada correctamente. Será un gusto compartir este momento tan especial contigo."
+    );
+
+  } catch (error) {
+
+    console.error("Error al guardar:", error);
+
+    if (error.code === "permission-denied") {
+
+      mostrarAdvertencia(
+        "Error de permisos",
+        "Firebase rechazó el registro. UID: " +
+        (usuarioAnonimo ? usuarioAnonimo.uid : "sin UID")
+      );
+
+    } else {
+
+      mostrarAdvertencia(
+        "Error",
+        (error.code || "sin código") +
+        " - " +
+        (error.message || "Error desconocido")
+      );
+
+    }
+
+  }
+
+};
+
+
+/* COMPROBAR CONFIRMACIÓN */
+
+async function comprobarConfirmacion() {
+
+  try {
+
+    if (!usuarioAnonimo) {
+      return;
+    }
+
+    const id = localStorage.getItem(claveConfirmacion);
+
+    if (!id) {
+
+      mostrarBotonesIniciales();
+      return;
+
+    }
+
+    const referencia = doc(db, "invitados", id);
+
+    const resultado = await getDoc(referencia);
+
+    if (!resultado.exists()) {
+
+      localStorage.removeItem(claveConfirmacion);
+      localStorage.removeItem(claveOwnerUid);
+
+      mostrarBotonesIniciales();
+      return;
+
+    }
+
+    const datos = resultado.data();
+
+    if (datos.ownerUid !== usuarioAnonimo.uid) {
+
+      localStorage.removeItem(claveConfirmacion);
+      localStorage.removeItem(claveOwnerUid);
+
+      mostrarBotonesIniciales();
+      return;
+
+    }
+
+    /* NO ASISTIRÁ */
+
+    if (datos.asistencia === false) {
+
+      ocultarBotonesIniciales();
+
+      formulario.style.display = "none";
+
+      estadoConfirmacion.innerHTML = `
+
+        <p class="estado-texto">
+          💛 No podrás acompañarnos
+        </p>
+
+        <button class="boton-no-asiste" onclick="cambiarOpinion()">
+          Cambiar de opinión
+        </button>
+
+      `;
+
+    } else {
+
+      /* YA CONFIRMÓ */
+
+      mostrarEstadoConfirmado();
+
+    }
+
+  } catch (error) {
+
+    console.error("Error comprobando confirmación:", error);
+
+    if (error.code === "permission-denied") {
+
+      localStorage.removeItem(claveConfirmacion);
+      localStorage.removeItem(claveOwnerUid);
+
+    }
+
+    mostrarBotonesIniciales();
+
+  }
+
+}
+
+
+/* MOSTRAR POPUP */
+
+window.mostrarPopup = function (titulo, texto) {
+
+  const popup = document.getElementById("popup");
+
+  const popupTitulo = document.getElementById("popupTitulo");
+
+  const popupTexto = document.getElementById("popupTexto");
+
+  popupTitulo.innerHTML = titulo;
+
+  popupTexto.textContent = texto;
+
+  popup.style.display = "flex";
+
+};
+
+
+/* CERRAR POPUP */
+
+window.cerrarPopup = function () {
+
+  const popup = document.getElementById("popup");
+
+  popup.style.display = "none";
+
+  if (musicaPendiente) {
+    iniciarMusica();
+  }
+
+};
+
+
+/* ADVERTENCIAS */
+
+function mostrarAdvertencia(titulo, texto) {
+
+  const tituloConImagen = `
+
+    <img
+      src="img/war.png"
+      class="icono-warning"
+      alt=""
+    >
+
+    ${titulo}
+
+  `;
+
+  mostrarPopup(tituloConImagen, texto);
+
+}
+
+
+/* COMPROBAR AL INICIAR */
+
+await comprobarConfirmacion();
+
+</script>
+
+<footer class="pie">
+
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 30Q150 60 300 30T600 30T900 30T1200 30V60H0V0Z" fill="#FFF9EC"/>
+  </svg>
+
+  <span data-abeja aria-hidden="true"></span>
+
+  <p>Con mucho cariño 💛</p>
+
+</footer>
+
+
+<div id="popup" class="mensaje-popup" role="dialog" aria-modal="true">
+
+  <img src="img/abeja.gif" class="abejita-popup" alt="">
+
+  <h3 id="popupTitulo"></h3>
+
+  <p id="popupTexto"></p>
+
+  <button onclick="cerrarPopup()">Aceptar</button>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
