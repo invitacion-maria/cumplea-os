@@ -20,7 +20,7 @@
 
 <body>
 
-<audio id="musica" loop>
+<audio id="musica" loop preload="none">
   <source src="img/cancion.mp3" type="audio/mpeg">
 </audio>
 
@@ -46,7 +46,7 @@
 
     <div class="flor-hero">
       <span class="flor" data-flor="16" aria-hidden="true"></span>
-      <img class="retrato" src="img/abejita.jpg" alt="Abejita de Madison">
+      <img class="retrato" src="img/abejita.jpg" alt="Abejita de Madison" decoding="async">
     </div>
 
     <h1>Mi primer añito</h1>
@@ -84,9 +84,14 @@
           autoplay
           muted
           playsinline
+          disablepictureinpicture
           preload="auto"
           poster="img/portada.jpg"
         >
+          <source
+            src="https://res.cloudinary.com/uvdi1cbv/video/upload/q_auto:eco,w_720,c_limit/v1797103399/1212.mp4"
+            type="video/mp4"
+          >
           <source
             src="https://res.cloudinary.com/uvdi1cbv/video/upload/v1797103399/1212.mp4"
             type="video/mp4"
@@ -115,7 +120,7 @@
 
     <section class="ubicacion tarjeta reveal" id="ubicacion">
 
-      <img src="img/ubi.gif" class="icono-ubicacion" alt="">
+      <img src="img/ubi.gif" class="icono-ubicacion" alt="" width="66" height="66" loading="lazy" decoding="async">
 
       <p class="sobre">¿Dónde será?</p>
       <h2>Ubicación</h2>
@@ -126,7 +131,7 @@
 
       <a class="btn" href="https://www.google.com/maps/place/Luxury+Eventos/@21.9928878,-99.0005047,18z/data=!4m6!3m5!1s0x85d66d96270dac1b:0xd88c48fb6b143fe3!8m2!3d21.9921846!4d-99.0002775!16s%2Fg%2F11s4wrtfwf?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">
 
-        <img src="img/ubi2.gif" class="icono-boton" alt="">
+        <img src="img/ubi2.gif" class="icono-boton" alt="" width="28" height="28" loading="lazy" decoding="async">
         Ver ubicación de la fiesta
 
       </a>
@@ -155,8 +160,9 @@
         <textarea id="mensaje" placeholder="Déjanos un mensaje (opcional)"></textarea>
 
         <span style="display: block; text-align: center;">
-         🌊 ¡No olvides traer tu traje de baño!
-        </span>
+  🌊 ¡No olvides traer tu traje de baño!
+</span>
+
         <button onclick="confirmarAsistencia()">Confirmar asistencia</button>
 
         <div class="recomendacion"></div>
@@ -239,52 +245,14 @@
 
 <script type="module">
 
-import {
-  initializeApp
-} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
-
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  doc,
-  getDoc,
-  updateDoc,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
-
-import {
-  getAuth,
-  signInAnonymously
-} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
+let initializeApp, getFirestore, collection, addDoc, doc, getDoc, updateDoc, serverTimestamp, getAuth, signInAnonymously;
+let db, auth;
 
 
-/* CONFIGURACIÓN FIREBASE */
-
-const firebaseConfig = {
-
-  apiKey: "AIzaSyCyCDHZU4aybUQ715wR7TUr9EZSGXI7GIU",
-
-  authDomain: "invitacion-8aabc.firebaseapp.com",
-
-  projectId: "invitacion-8aabc",
-
-  storageBucket: "invitacion-8aabc.firebasestorage.app",
-
-  messagingSenderId: "227896735643",
-
-  appId: "1:227896735643:web:42eee6643da0160a1f533e",
-
-  measurementId: "G-L6MNRT6PG8"
-
-};
 
 
-/* INICIALIZAR FIREBASE */
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth(app);
+
 
 
 /* CLAVES LOCALSTORAGE */
@@ -374,6 +342,11 @@ estadoConfirmacion.id = "estadoConfirmacion";
 confirmacion.appendChild(estadoConfirmacion);
 
 
+if (localStorage.getItem(claveConfirmacion)) {
+  confirmacion.querySelectorAll(":scope > button").forEach((b) => { b.style.display = "none"; });
+  estadoConfirmacion.innerHTML = '<p class="estado-texto">💛 Verificando tu respuesta…</p>';
+}
+
 /* MÚSICA Y POPUP INICIAL */
 
 window.addEventListener("load", () => {
@@ -412,6 +385,110 @@ async function iniciarMusica() {
 
 }
 
+
+/* MOSTRAR POPUP */
+
+window.mostrarPopup = function (titulo, texto) {
+
+  const popup = document.getElementById("popup");
+
+  const popupTitulo = document.getElementById("popupTitulo");
+
+  const popupTexto = document.getElementById("popupTexto");
+
+  popupTitulo.innerHTML = titulo;
+
+  popupTexto.textContent = texto;
+
+  popup.style.display = "flex";
+
+  document.getElementById("velo").style.display = "block";
+
+};
+
+
+/* CERRAR POPUP */
+
+window.cerrarPopup = function () {
+
+  const popup = document.getElementById("popup");
+
+  popup.style.display = "none";
+
+  document.getElementById("velo").style.display = "none";
+
+  if (musicaPendiente) {
+    iniciarMusica();
+  }
+
+};
+
+
+/* ADVERTENCIAS */
+
+function mostrarAdvertencia(titulo, texto) {
+
+  const tituloConImagen = `
+
+    <img
+      src="img/war.png"
+      class="icono-warning"
+      alt=""
+    >
+
+    ${titulo}
+
+  `;
+
+  mostrarPopup(tituloConImagen, texto);
+
+}
+
+
+
+/* CONFIGURACIÓN FIREBASE */
+
+const firebaseConfig = {
+
+  apiKey: "AIzaSyCyCDHZU4aybUQ715wR7TUr9EZSGXI7GIU",
+
+  authDomain: "invitacion-8aabc.firebaseapp.com",
+
+  projectId: "invitacion-8aabc",
+
+  storageBucket: "invitacion-8aabc.firebasestorage.app",
+
+  messagingSenderId: "227896735643",
+
+  appId: "1:227896735643:web:42eee6643da0160a1f533e",
+
+  measurementId: "G-L6MNRT6PG8"
+
+};
+
+/* CARGAR FIREBASE (después de que la página ya se pintó) */
+
+await new Promise((ok) => {
+  const ir = () => setTimeout(ok, 900);
+  if (document.readyState === "complete") ir();
+  else window.addEventListener("load", ir, { once: true });
+});
+
+try {
+  const [a, f, au] = await Promise.all([
+    import("https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js"),
+    import("https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js"),
+    import("https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js")
+  ]);
+  ({ initializeApp } = a);
+  ({ getFirestore, collection, addDoc, doc, getDoc, updateDoc, serverTimestamp } = f);
+  ({ getAuth, signInAnonymously } = au);
+  const app = initializeApp(firebaseConfig);
+  db = getFirestore(app);
+  auth = getAuth(app);
+} catch (error) {
+  console.error("Error cargando Firebase:", error);
+}
 
 /* AUTENTICACIÓN */
 
@@ -1121,61 +1198,6 @@ async function comprobarConfirmacion() {
 }
 
 
-/* MOSTRAR POPUP */
-
-window.mostrarPopup = function (titulo, texto) {
-
-  const popup = document.getElementById("popup");
-
-  const popupTitulo = document.getElementById("popupTitulo");
-
-  const popupTexto = document.getElementById("popupTexto");
-
-  popupTitulo.innerHTML = titulo;
-
-  popupTexto.textContent = texto;
-
-  popup.style.display = "flex";
-
-};
-
-
-/* CERRAR POPUP */
-
-window.cerrarPopup = function () {
-
-  const popup = document.getElementById("popup");
-
-  popup.style.display = "none";
-
-  if (musicaPendiente) {
-    iniciarMusica();
-  }
-
-};
-
-
-/* ADVERTENCIAS */
-
-function mostrarAdvertencia(titulo, texto) {
-
-  const tituloConImagen = `
-
-    <img
-      src="img/war.png"
-      class="icono-warning"
-      alt=""
-    >
-
-    ${titulo}
-
-  `;
-
-  mostrarPopup(tituloConImagen, texto);
-
-}
-
-
 /* COMPROBAR AL INICIAR */
 
 await comprobarConfirmacion();
@@ -1190,11 +1212,12 @@ await comprobarConfirmacion();
 
   <span data-abeja aria-hidden="true"></span>
 
-  <p>Con cariño, esperamos compartir este día tan especial contigo. </p>
+  <p>Con mucho cariño 💛</p>
 
 </footer>
 
 
+<div id="velo"></div>
 <div id="popup" class="mensaje-popup" role="dialog" aria-modal="true">
 
   <img src="img/abeja.gif" class="abejita-popup" alt="">

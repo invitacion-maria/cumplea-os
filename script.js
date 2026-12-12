@@ -21,11 +21,15 @@ document.getElementById("popupTexto").innerHTML = mensaje;
 
 document.getElementById("popup").style.display = "block";
 
+document.getElementById("velo").style.display = "block";
+
 }
 
 function cerrarPopup() {
 
 document.getElementById("popup").style.display = "none";
+
+document.getElementById("velo").style.display = "none";
 
 }
 
@@ -39,6 +43,11 @@ mostrarPopup(
 );
 
 }
+/* Si el sistema de confirmaciones aún no termina de cargar */
+window.confirmarAsistencia = function () {
+  mostrarPopup("Un momento", "Estamos conectando, intenta de nuevo en unos segundos.");
+};
+
 function reproducirMusica() {
   const musica = document.getElementById("musica");
   musica.play();
@@ -80,6 +89,10 @@ function controlarMusica() {
     e.setAttribute("aria-hidden", "true");
     hero.appendChild(e);
   });
+
+  /* Pausa animaciones de lo que no se ve (portada y pie) para aligerar el celular */
+  const pausa = new IntersectionObserver((es) => es.forEach((x) => x.target.classList.toggle("fuera", !x.isIntersecting)), { rootMargin: "80px" });
+  document.querySelectorAll(".hero, .pie").forEach((el) => pausa.observe(el));
 
   const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("visible"); io.unobserve(x.target); } }), { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
